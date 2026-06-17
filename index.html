@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRALL — Archivist of Stories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0d0f14;
+--panel:rgba(20,24,34,.8);
+--purple:#b56cff;
+--cyan:#4de8ff;
+--green:#7dff98;
+--text:#edf1ff;
+}
+
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Inter,sans-serif;
+color:var(--text);
+overflow-x:hidden;
+background:#0d0f14;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top right,rgba(181,108,255,.25),transparent 35%),
+radial-gradient(circle at bottom left,rgba(77,232,255,.18),transparent 40%);
+z-index:-2;
+}
+
+.stars{
+position:fixed;
+inset:0;
+background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.12;
+animation:drift 20s linear infinite;
+z-index:-1;
+}
+
+@keyframes drift{
+from{transform:translateY(0);}
+to{transform:translateY(40px);}
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px;
+}
+
+h1{
+font-family:Orbitron,sans-serif;
+font-size:3rem;
+text-align:center;
+color:var(--purple);
+text-shadow:0 0 20px var(--purple);
+}
+
+.subtitle{
+text-align:center;
+letter-spacing:3px;
+color:#9aa6c3;
+margin-bottom:40px;
+}
+
+.panel{
+background:var(--panel);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:25px;
+margin-bottom:25px;
+border:1px solid rgba(77,232,255,.25);
+box-shadow:0 0 20px rgba(77,232,255,.15);
+}
+
+.pad{
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+background:rgba(77,232,255,.06);
+animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px);}
+}
+
+.quote{
+text-align:center;
+font-style:italic;
+color:var(--green);
+font-size:1.1rem;
+margin-top:50px;
+}
+
+.cursor{
+display:inline-block;
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<h1>VRALL</h1>
+
+<div class="subtitle">
+ARCHIVIST • STORYKEEPER • MEMORY COLLECTOR
+</div>
+
+<div class="panel">
+<h2>Identity</h2>
+<div class="pad">Name: Vrall</div>
+<div class="pad">Role: Lorekeeper</div>
+<div class="pad">Specialization: Preserving Stories Through Holographic Archives</div>
+</div>
+
+<div class="panel">
+<h2>Archive Database</h2>
+<div class="pad">Fragments of Eidon</div>
+<div class="pad">Echoes of a Fallen Signal</div>
+<div class="pad">Untold Drafts</div>
+<div class="pad">Memories Yet To Be Written</div>
+</div>
+
+<div class="quote">
+<span id="typewriter"></span><span class="cursor">|</span>
+</div>
+
+</div>
+
+<script>
+const text='"Stories are how we stay alive."';
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typewriter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,60);
+}
+}
+
+type();
+</script>
+
+</body>
+</html>
